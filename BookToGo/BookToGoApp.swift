@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct BookToGoApp: App {
+    @StateObject private var notesStore = NotesStore()
+    @StateObject private var booksStore = BooksStore()
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(notesStore)
+                .environmentObject(booksStore)
         }
     }
 }
