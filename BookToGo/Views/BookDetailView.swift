@@ -1,17 +1,13 @@
 import SwiftUI
 
-private let timerAccent = Color(hex: "#C8724A")  // warm terracotta CTA
-
 // MARK: - Book Detail View
 struct BookDetailView: View {
     let book: Book
     @Environment(\.dismiss)  private var dismiss
     @EnvironmentObject private var booksStore: BooksStore
-    @EnvironmentObject private var notesStore: NotesStore
-    @State private var showAddMenu   = false
-    @State private var showTimer     = false
-    @State private var showNotes     = false
-    @State private var showNoteInput = false
+    @State private var showAddMenu = false
+    @State private var showTimer   = false
+    @State private var showNotes   = false
     @State private var coverRotation: Double = -2
 
     /// Always reflects the latest store state for mutable fields.
@@ -54,14 +50,6 @@ struct BookDetailView: View {
         }
         .fullScreenCover(isPresented: $showTimer) {
             ReadingTimerView(book: book)
-                .environmentObject(booksStore)
-        }
-        .sheet(isPresented: $showNoteInput) {
-            NoteInputView(book: book)
-                .environmentObject(notesStore)
-                .presentationDetents([.large])
-                .presentationDragIndicator(.visible)
-                .presentationCornerRadius(32)
         }
         .navigationDestination(isPresented: $showNotes) {
             NotesLibraryView()
@@ -81,14 +69,6 @@ struct BookDetailView: View {
                     .clipShape(Circle())
             }
             .buttonStyle(.plain)
-
-            Spacer()
-
-            Text("Library")
-                .font(.appDisplay())
-                .fontWeight(.bold)
-                .tracking(1.5)
-                .foregroundStyle(Color.appPrimary)
 
             Spacer()
 
@@ -253,9 +233,8 @@ struct BookDetailView: View {
                         .foregroundStyle(.white)
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 20)
-                        .background(timerAccent)
+                        .background(Color.appPrimary)
                         .clipShape(RoundedRectangle(cornerRadius: 16))
-                        .shadow(color: timerAccent.opacity(0.30), radius: 20, x: 0, y: 6)
                 }
                 .buttonStyle(.plain)
 
@@ -320,69 +299,6 @@ struct BookDetailView: View {
                     }
                 }
 
-                notesSection
-            }
-        }
-    }
-
-    // MARK: Notes Section
-    private var notesSection: some View {
-        let bookNotes = notesStore.notes.filter { $0.bookTitle == book.title }
-        return VStack(alignment: .leading, spacing: 16) {
-            Divider().overlay(Color.appOutlineVariant.opacity(0.4))
-                .padding(.bottom, 4)
-
-            HStack {
-                Text("Notes")
-                    .font(.appLabelSm())
-                    .fontWeight(.semibold)
-                    .tracking(1)
-                    .foregroundStyle(Color.appPrimaryFixed)
-                Spacer()
-                Button { showNoteInput = true } label: {
-                    HStack(spacing: 4) {
-                        Image(systemName: "plus")
-                            .font(.system(size: 11, weight: .bold))
-                        Text("Add Note")
-                            .font(.appLabelSm())
-                            .fontWeight(.semibold)
-                    }
-                    .foregroundStyle(Color.appPrimaryFixed)
-                    .padding(.horizontal, 12)
-                    .padding(.vertical, 6)
-                    .background(Color.appSecondaryContainer)
-                    .clipShape(Capsule())
-                }
-                .buttonStyle(.plain)
-            }
-
-            if bookNotes.isEmpty {
-                Text("No notes yet for this book.")
-                    .font(.appBody())
-                    .foregroundStyle(Color.appOnSurfaceVariant)
-                    .padding(.top, 4)
-            } else {
-                ForEach(bookNotes) { note in
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(note.formattedDate)
-                            .font(.appLabelSm())
-                            .tracking(0.5)
-                            .foregroundStyle(Color.appOnSurfaceVariant)
-                        Text(note.displayContent)
-                            .font(note.isQuote ? .appBody().italic() : .appBody())
-                            .foregroundStyle(Color.appOnSurface)
-                            .lineSpacing(4)
-                            .fixedSize(horizontal: false, vertical: true)
-                    }
-                    .padding(16)
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color.appSurfaceContainerLowest)
-                    .clipShape(RoundedRectangle(cornerRadius: 12))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 12)
-                            .strokeBorder(Color.appOutlineVariant.opacity(0.4), lineWidth: 1)
-                    )
-                }
             }
         }
     }
@@ -419,11 +335,11 @@ struct BookDetailView: View {
     // MARK: Bottom Nav Bar
     private var bottomNavBar: some View {
         HStack {
-            navTab(icon: "books.vertical.fill", label: "Library", isActive: true) { dismiss() }
+            navTab(icon: "books.vertical", label: "Library", isActive: true) { dismiss()         }
             Spacer()
-            navTab(icon: "plus", label: "Add", isActive: false) { showAddMenu = true }
+            navTab(icon: "plus",               label: "Add",     isActive: false) { showAddMenu = true }
             Spacer()
-            navTab(icon: "doc.text", label: "Notes", isActive: false) { showNotes = true }
+            navTab(icon: "doc.text",           label: "Notes",   isActive: false) { showNotes   = true }
         }
         .padding(.horizontal, 40)
         .padding(.top, 10)
@@ -477,6 +393,5 @@ struct BookDetailView: View {
             lastSessionAgo: "42m ago"
         ))
         .toolbar(.hidden, for: .navigationBar)
-        .environmentObject(NotesStore())
     }
 }

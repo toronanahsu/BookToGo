@@ -1,48 +1,47 @@
 import SwiftUI
 
-// MARK: - Warm Editorial Palette (Maven-inspired)
-// Background: warm cream #FAF0E9 · Primary: deep warm brown #2C1B0E
-// Accent label: terracotta #9B6B4B · Cards: pure white on warm ground
+// MARK: - Maven-Inspired Warm Editorial Palette
+// Background: warm beige #F5EDE3 · Primary CTA: orange #E8522A · Text: near-black #1A1208
 extension Color {
 
-    // Surface scale — warm cream tones
-    static let appSurface                = Color(hex: "#FAF0E9")
-    static let appSurfaceBright          = Color(hex: "#FDF8F5")
-    static let appSurfaceContainerLow    = Color(hex: "#F5E9DF")
-    static let appSurfaceContainer       = Color(hex: "#EFE0D4")
-    static let appSurfaceContainerHigh   = Color(hex: "#E8D5C6")
-    static let appSurfaceContainerHighest = Color(hex: "#E0C9B8")
-    static let appSurfaceContainerLowest = Color(hex: "#FFFFFF")
-    static let appSurfaceDim             = Color(hex: "#D5BCAA")
+    // Backgrounds
+    static let appSurface                = Color(hex: "#F5EDE3")   // main warm beige bg
+    static let appSurfaceBright          = Color(hex: "#FDF8F5")   // lightest tint
+    static let appSurfaceContainerLowest = Color(hex: "#FFFFFF")   // card white
+    static let appSurfaceContainerLow    = Color(hex: "#FFF8F4")   // card pressed / hover
+    static let appSurfaceContainer       = Color(hex: "#F5EDE3")
+    static let appSurfaceContainerHigh   = Color(hex: "#EDE0D4")   // icon bg, input bg
+    static let appSurfaceContainerHighest = Color(hex: "#E0D5C8")  // progress track, dividers
+    static let appSurfaceDim             = Color(hex: "#D5C4B5")
 
-    // Primary — deep warm brown (replaces pure black)
-    static let appPrimary                = Color(hex: "#2C1B0E")
-    static let appPrimaryContainer       = Color(hex: "#3D2818")
-    static let appPrimaryFixed           = Color(hex: "#9B6B4B")   // terracotta — section labels
-    static let appPrimaryFixedDim        = Color(hex: "#7A5030")
-    static let appOnPrimary              = Color(hex: "#FAF0E9")
+    // Primary — orange CTA (#E8522A)
+    static let appPrimary                = Color(hex: "#E8522A")   // buttons, active states, progress
+    static let appPrimaryContainer       = Color(hex: "#C94420")   // pressed / dark orange
+    static let appPrimaryFixed           = Color(hex: "#E8522A")   // section-label accent
+    static let appPrimaryFixedDim        = Color(hex: "#C94420")
+    static let appOnPrimary              = Color(hex: "#FFFFFF")
     static let appOnPrimaryContainer     = Color(hex: "#FFFFFF")
 
-    // Secondary — warm sienna
-    static let appSecondary              = Color(hex: "#8B6249")
-    static let appSecondaryContainer     = Color(hex: "#F0D8C8")
+    // Secondary — light orange tint (used for status badges)
+    static let appSecondary              = Color(hex: "#E8522A")
+    static let appSecondaryContainer     = Color(hex: "#FDE8DF")   // reading badge background
     static let appOnSecondary            = Color(hex: "#FFFFFF")
-    static let appOnSecondaryContainer   = Color(hex: "#3D2818")
+    static let appOnSecondaryContainer   = Color(hex: "#1A1208")   // text on light badge
 
     // Tertiary
-    static let appTertiary               = Color(hex: "#6B4A2E")
-    static let appTertiaryContainer      = Color(hex: "#C89E84")
+    static let appTertiary               = Color(hex: "#C94420")
+    static let appTertiaryContainer      = Color(hex: "#FDE8DF")
 
-    // On-Surface & borders
-    static let appOnSurface              = Color(hex: "#2C1B0E")
-    static let appOnSurfaceVariant       = Color(hex: "#7A5741")
-    static let appOutline                = Color(hex: "#A08268")
-    static let appOutlineVariant         = Color(hex: "#D8C4B0")
-    static let appBackground             = Color(hex: "#FAF0E9")
-    static let appOnBackground           = Color(hex: "#2C1B0E")
-    static let appInverseSurface         = Color(hex: "#3D2818")
-    static let appInverseOnSurface       = Color(hex: "#FAF0E9")
-    static let appInversePrimary         = Color(hex: "#C89E84")
+    // Text & borders
+    static let appOnSurface              = Color(hex: "#1A1208")   // --color-text-primary
+    static let appOnSurfaceVariant       = Color(hex: "#6B6560")   // --color-text-secondary
+    static let appOutline                = Color(hex: "#9E9890")   // --color-text-muted / icon tint
+    static let appOutlineVariant         = Color(hex: "#E0D5C8")   // --color-border (card strokes)
+    static let appBackground             = Color(hex: "#F5EDE3")
+    static let appOnBackground           = Color(hex: "#1A1208")
+    static let appInverseSurface         = Color(hex: "#1A1208")
+    static let appInverseOnSurface       = Color(hex: "#F5EDE3")
+    static let appInversePrimary         = Color(hex: "#FDE8DF")
 }
 
 // MARK: - Color(hex:)
@@ -65,13 +64,22 @@ extension Color {
     }
 }
 
-// MARK: - Typography (Poppins)
+// MARK: - Typography
+// Serif (Georgia) for display & card titles — editorial warmth
+// System sans (SF Pro ≈ DM Sans) for body, labels, UI chrome
 extension Font {
-    static func appDisplay()  -> Font { .custom("Poppins-Bold",     size: 28) }
-    static func appHeadline() -> Font { .custom("Poppins-SemiBold", size: 22) }
-    static func appTitleLg()  -> Font { .custom("Poppins-SemiBold", size: 17) }
-    static func appTitleSm()  -> Font { .custom("Poppins-SemiBold", size: 14) }
-    static func appBody()     -> Font { .custom("Poppins-Regular",  size: 14) }
-    static func appLabelMd()  -> Font { .custom("Poppins-Medium",   size: 12) }
-    static func appLabelSm()  -> Font { .custom("Poppins-Medium",   size: 11) }
+    /// 32pt · Serif Regular — page titles, header "Library"
+    static func appDisplay()  -> Font { .custom("Georgia", size: 32) }
+    /// 22pt · Serif Regular — card titles, book names
+    static func appHeadline() -> Font { .custom("Georgia", size: 22) }
+    /// 17pt · Serif — sub-headings, note content
+    static func appTitleLg()  -> Font { .system(size: 17, weight: .semibold) }
+    /// 14pt · Sans SemiBold — button labels, section titles
+    static func appTitleSm()  -> Font { .system(size: 14, weight: .semibold) }
+    /// 14pt · Sans Regular — body copy, descriptions
+    static func appBody()     -> Font { .system(size: 14, weight: .regular)  }
+    /// 12pt · Sans Medium — metadata, secondary labels
+    static func appLabelMd()  -> Font { .system(size: 12, weight: .medium)   }
+    /// 11pt · Sans Medium — status pills, small caps labels
+    static func appLabelSm()  -> Font { .system(size: 11, weight: .medium)   }
 }

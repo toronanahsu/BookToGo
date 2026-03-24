@@ -165,7 +165,7 @@ struct HomeEmptyStateView: View {
     // MARK: Bottom Nav Bar
     private var bottomNavBar: some View {
         HStack(alignment: .center) {
-            navItem(icon: "house.fill",  label: "Home",    isActive: true)
+            navItem(icon: "house",  label: "Home",    isActive: true)
             Spacer()
             navItem(icon: "magnifyingglass", label: "Search", isActive: false)
             Spacer()

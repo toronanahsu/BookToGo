@@ -23,16 +23,10 @@ struct NotesLibraryView: View {
     // MARK: Header
     private var headerBar: some View {
         HStack {
-            Color.clear.frame(width: 36, height: 36)
-            Spacer()
             Text("Notes")
                 .font(.appDisplay())
-                .fontWeight(.bold)
-                .tracking(1.5)
-                .foregroundStyle(Color.appPrimary)
+                .foregroundStyle(Color.appOnSurface)
             Spacer()
-            // placeholder to balance layout
-            Color.clear.frame(width: 36, height: 36)
         }
         .padding(.horizontal, 24)
         .frame(height: 60)
@@ -48,9 +42,9 @@ struct NotesLibraryView: View {
         HStack {
             navTab(icon: "books.vertical", label: "Library", isActive: false) { dismiss() }
             Spacer()
-            navTab(icon: "plus", label: "Add", isActive: false) {}
+            navTab(icon: "plus",           label: "Add",     isActive: false) {}
             Spacer()
-            navTab(icon: "doc.text.fill", label: "Notes", isActive: true) {}
+            navTab(icon: "doc.text",  label: "Notes",   isActive: true)  {}
         }
         .padding(.horizontal, 40)
         .padding(.top, 10)

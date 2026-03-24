@@ -83,7 +83,7 @@ struct BookSearchView: View {
                 Button {
                     query = ""; results = []; errorMessage = nil
                 } label: {
-                    Image(systemName: "xmark.circle.fill")
+                    Image(systemName: "xmark.circle")
                         .foregroundStyle(Color.appOutline)
                 }
                 .buttonStyle(.plain)

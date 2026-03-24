@@ -85,13 +85,9 @@ struct HomeView: View {
     // MARK: Header Bar
     private var headerBar: some View {
         HStack {
-            Color.clear.frame(width: 36, height: 36)   // balance the plus button
-            Spacer()
             Text("Library")
                 .font(.appDisplay())
-                .fontWeight(.bold)
-                .tracking(1.5)
-                .foregroundStyle(Color.appPrimary)
+                .foregroundStyle(Color.appOnSurface)
             Spacer()
             Button { showAddMenu = true } label: {
                 Image(systemName: "plus")
@@ -163,11 +159,11 @@ struct HomeView: View {
     // MARK: Bottom Nav Bar
     private var bottomNavBar: some View {
         HStack {
-            navTab(icon: "books.vertical.fill", label: "Library", isActive: true) {}
+            navTab(icon: "books.vertical", label: "Library", isActive: true) {}
             Spacer()
-            navTab(icon: "plus", label: "Add", isActive: false) { showAddMenu = true }
+            navTab(icon: "plus",               label: "Add",     isActive: false) { showAddMenu = true }
             Spacer()
-            navTab(icon: "doc.text", label: "Notes", isActive: false) { showNotes = true }
+            navTab(icon: "doc.text",           label: "Notes",   isActive: false) { showNotes   = true }
         }
         .padding(.horizontal, 40)
         .padding(.top, 10)
@@ -239,7 +235,8 @@ struct BookCardView: View {
         .padding(16)
         .background(Color.appSurfaceContainerLowest)
         .clipShape(RoundedRectangle(cornerRadius: 16))
-        .shadow(color: .black.opacity(0.05), radius: 16, x: 0, y: 4)
+        .overlay(RoundedRectangle(cornerRadius: 16).stroke(Color.appOutlineVariant, lineWidth: 1.5))
+        .shadow(color: .black.opacity(0.04), radius: 8, x: 0, y: 2)
         .opacity(book.cardOpacity)
         .confirmationDialog(book.title, isPresented: $showMenu, titleVisibility: .visible) {
             if book.status != .reading  { Button("Move to Reading")  { booksStore.moveStatus(bookId: book.id, to: .reading)  } }
@@ -281,8 +278,7 @@ struct BookCardView: View {
                 VStack(alignment: .leading, spacing: 6) {
                     statusBadge
                     Text(book.title)
-                        .font(.appTitleLg())
-                        .fontWeight(.semibold)
+                        .font(.appHeadline())
                         .foregroundStyle(Color.appOnSurface)
                         .lineLimit(2)
                         .fixedSize(horizontal: false, vertical: true)
@@ -332,7 +328,7 @@ struct BookCardView: View {
 
     // MARK: More Button
     private var moreButton: some View {
-        Button { showMenu = true } label: {
+        Button { } label: {
             Image(systemName: "ellipsis")
                 .rotationEffect(.degrees(90))
                 .font(.system(size: 14, weight: .regular))
@@ -405,7 +401,7 @@ struct BookCardView: View {
     // Finished — checkmark + completion date
     private var finishedBottom: some View {
         HStack(spacing: 6) {
-            Image(systemName: "checkmark.circle.fill")
+            Image(systemName: "checkmark.circle")
                 .font(.system(size: 13))
                 .foregroundStyle(Color.appPrimaryFixed)
             Text(book.formattedFinishedDate ?? "Finished")

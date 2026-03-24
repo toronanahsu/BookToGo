@@ -50,16 +50,6 @@ struct BookSearchResultView: View {
             .buttonStyle(.plain)
 
             Spacer()
-
-            Text("BOOK FOUND")
-                .font(.appLabelSm())
-                .fontWeight(.bold)
-                .tracking(4)
-                .foregroundStyle(Color.appPrimaryFixed)
-
-            Spacer()
-
-            Color.clear.frame(width: 36, height: 36)
         }
         .padding(.horizontal, 24)
         .frame(height: 64)

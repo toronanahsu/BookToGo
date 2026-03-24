@@ -14,10 +14,9 @@ struct AddBookMenuView: View {
                 // Title
                 Text("Add a Book")
                     .font(.appHeadline())
-                    .fontWeight(.bold)
                     .foregroundStyle(Color.appOnSurface)
                     .padding(.top, 28)
-                    .padding(.bottom, 28)
+                    .padding(.bottom, 20)
 
                 // Options
                 VStack(spacing: 12) {
@@ -48,6 +47,8 @@ struct AddBookMenuView: View {
                 }
                 .padding(.horizontal, 24)
 
+                Spacer()
+
                 // Cancel
                 Button { isPresented = false } label: {
                     Text("Cancel")
@@ -60,8 +61,7 @@ struct AddBookMenuView: View {
                 }
                 .buttonStyle(.plain)
                 .padding(.horizontal, 24)
-                .padding(.top, 20)
-                .padding(.bottom, 36)
+                .padding(.bottom, 32)
             }
         }
     }
@@ -104,7 +104,7 @@ struct AddBookMenuView: View {
             .clipShape(RoundedRectangle(cornerRadius: 16))
             .overlay(
                 RoundedRectangle(cornerRadius: 16)
-                    .stroke(Color.appOutlineVariant.opacity(0.15), lineWidth: 1)
+                    .stroke(Color.appOutlineVariant, lineWidth: 1.5)
             )
         }
         .buttonStyle(.plain)
